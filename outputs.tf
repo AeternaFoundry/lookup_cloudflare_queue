@@ -18,6 +18,10 @@ output "queue_lookup_created_on" {
   description = "Map of created_on values across all queue_lookup, keyed the same as var.queue_lookup except keys with no created_on are omitted"
   value       = { for k, v in data.cloudflare_queue.queue_lookup : k => v.created_on if v.created_on != null && length(v.created_on) > 0 }
 }
+output "queue_lookup_jurisdiction" {
+  description = "Map of jurisdiction values across all queue_lookup, keyed the same as var.queue_lookup except keys with no jurisdiction are omitted"
+  value       = { for k, v in data.cloudflare_queue.queue_lookup : k => v.jurisdiction if v.jurisdiction != null && length(v.jurisdiction) > 0 }
+}
 output "queue_lookup_modified_on" {
   description = "Map of modified_on values across all queue_lookup, keyed the same as var.queue_lookup except keys with no modified_on are omitted"
   value       = { for k, v in data.cloudflare_queue.queue_lookup : k => v.modified_on if v.modified_on != null && length(v.modified_on) > 0 }
